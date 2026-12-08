@@ -106,6 +106,16 @@ test("exports the About page and links to it from the site navigation", async ()
     readExport("sitemap.xml"),
   ]);
 
+  for (const [html, count] of [[home, 5], [journal, 3], [about, 3]]) {
+    const socialGroups = [...html.matchAll(/<div class="social-links">(.*?)<\/div>/gs)];
+    assert.equal(socialGroups.length, count);
+    assert.equal((html.match(/aria-label="Instagram COBEQ"/g) ?? []).length, count);
+    for (const [, links] of socialGroups) {
+      assert.match(links, /aria-label="Instagram COBEQ"/);
+      assert.match(links, /href="https:\/\/www\.facebook\.com\/profile\.php\?id=61596987197142"[^>]*aria-label="Facebook COBEQ"><img [^>]*src="\.\.?\/brand\/facebook\.png"/);
+    }
+  }
+
   assert.equal((home.match(/href="\.\/a-propos\/">À propos<\/a>/g) ?? []).length, 2);
   assert.equal((journal.match(/href="\.\.\/a-propos\/">À propos<\/a>/g) ?? []).length, 2);
   assert.match(about, /<title>À propos \| COBEQ<\/title>/);

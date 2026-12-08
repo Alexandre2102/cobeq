@@ -20,11 +20,16 @@ const instagramUrl = "https://www.instagram.com/cobeq.ca/";
 const facebookUrl = "https://www.facebook.com/profile.php?id=61596987197142";
 type SitePage = "/" | "/projets" | "/a-propos/";
 
-export function FacebookLink() {
+export function SocialLinks() {
   return (
-    <a className="facebook-icon-link" href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook COBEQ">
-      <img src="/brand/facebook.png" alt="" />
-    </a>
+    <div className="social-links">
+      <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
+        <img src="/brand/instagram-couleur.png" alt="" />
+      </a>
+      <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook COBEQ">
+        <img src="/brand/facebook.png" alt="" />
+      </a>
+    </div>
   );
 }
 
@@ -54,9 +59,7 @@ export function SiteHeader({ page }: { page: SitePage }) {
       </div>
       <nav className="nav-links" aria-label="Sections du site">
         {links}
-        <a className="nav-instagram instagram-icon-link" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-          <img src="/brand/instagram-couleur.png" alt="" />
-        </a>
+        <SocialLinks />
       </nav>
       <details className="mobile-menu">
         <summary aria-label="Ouvrir le menu">
@@ -66,9 +69,7 @@ export function SiteHeader({ page }: { page: SitePage }) {
         </summary>
         <nav className="mobile-nav" aria-label="Sections du site mobile">
           {links}
-          <a className="mobile-nav-instagram instagram-icon-link" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-            <img src="/brand/instagram-couleur.png" alt="" />
-          </a>
+          <SocialLinks />
         </nav>
       </details>
     </header>
@@ -89,10 +90,7 @@ export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
           <a href={`mailto:${communicationContact.email}`}>{communicationContact.name} · {communicationContact.email}</a>
         </div>
         <div className="footer-links">
-          <a className="footer-instagram instagram-icon-link" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-            <img src="/brand/instagram-couleur.png" alt="" />
-          </a>
-          <FacebookLink />
+          <SocialLinks />
           <a href={onHome ? "#accueil" : "/#accueil"} aria-label={onHome ? "Retour en haut de page" : "Retour à l’accueil"}>
             {onHome ? "Haut de page" : "Accueil"}
           </a>

@@ -106,13 +106,13 @@ test("keeps translation and support guide details available", async () => {
   assert.match(page, /Aucun re.u fiscal/);
   assert.doesNotMatch(page, /Tout surplus/);
   assert.doesNotMatch(page, /SARIC/);
-  assert.match(css, /\.footer-instagram/);
-  assert.match(css, /\.nav-links \.nav-instagram/);
+  assert.match(css, /\.footer-links \.social-links a/);
+  assert.match(css, /\.nav-links \.social-links a/);
   assert.match(css, /\.mobile-menu/);
   assert.match(css, /\.mobile-nav/);
   assert.match(css, /@media \(max-width: 760px\)/);
-  assert.match(css, /@media \(max-width: 920px\)\s*\{[^@]*\.topbar\s*\{[^}]*flex-direction:\s*row/s);
-  assert.match(css, /@media \(max-width: 920px\)\s*\{[^@]*\.nav-links\s*\{[^}]*display:\s*none/s);
+  assert.match(css, /@media \(max-width: 1000px\)\s*\{[^@]*\.topbar\s*\{[^}]*flex-direction:\s*row/s);
+  assert.match(css, /@media \(max-width: 1000px\)\s*\{[^@]*\.nav-links\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.nav-links\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.portrait-frame-pending/);
   assert.match(css, /\.support-tooltip/);
@@ -127,7 +127,7 @@ test("keeps translation and support guide details available", async () => {
   assert.doesNotMatch(css, /(?:rang-hors-sol-detail|tunnel-hors-sol|tunnel-rendement|fraise-proche-pedoncule)\.(?:jpg|png)/);
   assert.match(css, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(css, /font-size:\s*0\.56rem/);
-  assert.match(css, /@media \(min-width: 921px\) and \(max-width: 1280px\)/);
+  assert.match(css, /@media \(min-width: 1001px\) and \(max-width: 1340px\)/);
   assert.match(css, /flex-wrap:\s*nowrap/);
   assert.match(css, /flex:\s*0 0 34px/);
   assert.match(css, /\.objective-card p\s*\{[^}]*text-align:\s*left/s);

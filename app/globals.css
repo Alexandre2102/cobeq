@@ -139,7 +139,11 @@ a {
   border-color: var(--green);
 }
 
-.nav-links .nav-instagram {
+.nav-links .social-links {
+  gap: 6px;
+}
+
+.nav-links .social-links a {
   width: 38px;
   height: 38px;
   min-height: 38px;
@@ -149,12 +153,12 @@ a {
   box-shadow: 0 10px 24px rgba(23, 33, 27, 0.08);
 }
 
-.nav-links .nav-instagram img {
+.nav-links .social-links img {
   width: 28px;
   height: 28px;
 }
 
-.nav-links .nav-instagram:hover {
+.nav-links .social-links a:hover {
   background: #ffffff;
   border-color: rgba(218, 13, 43, 0.32);
 }
@@ -1339,12 +1343,6 @@ h1 {
   min-width: 0;
 }
 
-.support-social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 .support-note {
   grid-column: 1 / -1;
   padding: 18px 20px;
@@ -1407,21 +1405,6 @@ h1 {
 
 .footer-contact a:hover {
   color: var(--red-dark);
-}
-
-.social-link {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 10px 15px;
-  border: 1px solid rgba(0, 107, 57, 0.2);
-  border-radius: 999px;
-  background: white;
-  color: var(--green-dark);
-  font-weight: 900;
-  text-decoration: none;
-  box-shadow: 0 12px 28px rgba(23, 33, 27, 0.08);
 }
 
 .support-actions {
@@ -1808,18 +1791,8 @@ h1 {
   color: var(--red);
 }
 
-.instagram-pill {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
+.sponsor-card .social-links {
   margin-top: 24px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: var(--green);
-  color: white;
-  font-weight: 900;
-  text-decoration: none;
 }
 
 .event-band {
@@ -2096,28 +2069,12 @@ h1 {
   color: #f6ffd6;
 }
 
-.footer-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 10px 6px 7px;
-  border: 1px solid rgba(246, 255, 214, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  text-decoration: none;
+.social-links {
+  display: flex;
+  gap: 12px;
 }
 
-.footer-instagram img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  border-radius: 999px;
-}
-
-
-.instagram-icon-link,
-.facebook-icon-link {
+.social-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2131,14 +2088,14 @@ h1 {
   box-shadow: 0 14px 30px rgba(23, 33, 27, 0.1);
 }
 
-:is(.instagram-icon-link, .facebook-icon-link) img {
+.social-links img {
   width: 34px;
   height: 34px;
   object-fit: contain;
   border-radius: 999px;
 }
 
-.footer-links :is(.instagram-icon-link, .facebook-icon-link) {
+.footer-links .social-links a {
   width: 42px;
   height: 42px;
   min-height: 42px;
@@ -2148,7 +2105,7 @@ h1 {
   box-shadow: none;
 }
 
-.footer-links :is(.instagram-icon-link, .facebook-icon-link) img {
+.footer-links .social-links img {
   width: 30px;
   height: 30px;
 }
@@ -2876,7 +2833,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1000px) {
   .topbar {
     flex-direction: row;
     align-items: center;
@@ -2986,6 +2943,8 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     right: 0;
     display: grid;
     width: min(292px, calc(100vw - 24px));
+    max-height: calc(100dvh - 78px);
+    overflow-y: auto;
     gap: 6px;
     padding: 10px;
     border: 1px solid rgba(0, 107, 57, 0.18);
@@ -3016,8 +2975,11 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     background: #f6ffd6;
   }
 
-  .mobile-nav .mobile-nav-instagram {
+  .mobile-nav .social-links {
     justify-self: end;
+  }
+
+  .mobile-nav .social-links a {
     justify-content: center;
     width: 46px;
     height: 46px;
@@ -3026,7 +2988,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     border-radius: 999px;
   }
 
-  .mobile-nav .mobile-nav-instagram img {
+  .mobile-nav .social-links img {
     width: 34px;
     height: 34px;
   }
@@ -3064,7 +3026,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
   }
 }
 
-@media (min-width: 921px) and (max-width: 1280px) {
+@media (min-width: 1001px) and (max-width: 1340px) {
   .topbar {
     gap: 14px;
     padding-inline: clamp(16px, 2.4vw, 32px);
@@ -3100,7 +3062,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     flex: 1 1 auto;
     flex-wrap: nowrap;
     min-width: 0;
-    gap: clamp(8px, 1.25vw, 16px);
+    gap: clamp(8px, 1.05vw, 14px);
     font-size: clamp(0.74rem, 1.15vw, 0.9rem);
   }
 
@@ -3108,7 +3070,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     white-space: nowrap;
   }
 
-  .nav-links .nav-instagram {
+  .nav-links .social-links a {
     flex: 0 0 34px;
     width: 34px;
     height: 34px;
@@ -3116,7 +3078,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
     padding: 4px;
   }
 
-  .nav-links .nav-instagram img {
+  .nav-links .social-links img {
     width: 24px;
     height: 24px;
   }
@@ -3139,7 +3101,7 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
   letter-spacing: -0.015em;
 }
 
-:is(.about-page, .projects-page) .nav-instagram {
+:is(.about-page, .projects-page) .nav-links .social-links a {
   border: none;
   background: transparent;
   box-shadow: none;
@@ -3148,11 +3110,6 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
 :is(.about-page, .projects-page) .language-toggle {
   box-shadow: none;
   font-weight: 700;
-}
-
-:is(.about-page, .projects-page) .mobile-nav {
-  max-height: calc(100dvh - 78px);
-  overflow-y: auto;
 }
 
 :is(.about-page, .projects-page) .site-footer {
@@ -3171,20 +3128,10 @@ html[data-lang="en"] .support-card:nth-child(2)::before {
   color: #bee0bc;
 }
 
-@media (min-width: 921px) and (max-width: 1500px) {
-  :is(.about-page, .projects-page) .nav-links {
+@media (min-width: 1001px) and (max-width: 1500px) {
+  .nav-links {
     gap: clamp(8px, 1.12vw, 16px);
     font-size: clamp(0.74rem, 1.12vw, 0.9rem);
-  }
-}
-
-@media (min-width: 921px) and (max-width: 990px) {
-  :is(.about-page, .projects-page) .nav-links {
-    gap: 8px;
-  }
-
-  :is(.about-page, .projects-page) .brand-link {
-    font-size: 0.8rem;
   }
 }
 
