@@ -1,8 +1,4 @@
-const communicationContact = {
-  name: "Alexandre Tanguay",
-  role: "Responsable des communications",
-  email: "tana2102@usherbrooke.ca",
-} as const;
+import { communicationContact, SiteFooter, SiteHeader } from "./site-chrome";
 
 const communicationHref = (subject: string) =>
   `mailto:${communicationContact.email}?subject=${encodeURIComponent(subject)}`;
@@ -10,7 +6,7 @@ const communicationHref = (subject: string) =>
 const projectPillars = [
   {
     title: "Client visé",
-    text: "Les producteurs de fraises hors-sol, en serre ou sous tunnel, surtout les grandes exploitations où la récolte demande beaucoup de main-d’œuvre. Le besoin est concentré: au Québec, 10 % des fermes de plus de 10 hectares représentent 59 % de la superficie de récolte.",
+    text: "COBEQ cible les grands producteurs de fraises hors-sol, en serre ou sous tunnel. Au Québec, 10 % des fermes regroupaient 59 % des superficies consacrées aux fraises en 2018. En 2025, le Québec représentait 61,1 % de la production canadienne de fraises de plein champ.",
   },
   {
     title: "Besoin du client",
@@ -18,11 +14,11 @@ const projectPillars = [
   },
   {
     title: "Taille du marché",
-    text: "Le marché canadien représente environ 1 G$ au détail et 250,1 M$ en valeur à la ferme. La récolte pèse à elle seule 68,7 - 96,2 M$ par an.",
+    text: "En 2025, les ventes de fraises à la ferme au Canada ont atteint 328,5 M$ en plein champ et en serre, dont 114,6 M$ pour les fraises de serre. Le volume produit en serre a augmenté de 54,7 % par rapport à 2024.",
   },
   {
     title: "Potentiel du projet",
-    text: "Une première génération capable de déplacer 10 à 30 % de la main-d’œuvre de récolte représente une valeur adressable estimée à 6,9 - 28,9 M$ par an au Canada.",
+    text: "COBEQ estime les coûts de main-d’œuvre pour la récolte au Canada entre 83,0 et 116,2 M$ par an. Une part de 10 à 30 % de ces dépenses représenterait 8,3 à 34,9 M$ de revenus annuels pour COBEQ.",
   },
 ];
 
@@ -244,51 +240,7 @@ const sponsorLevels = [
 export default function Home() {
   return (
     <main className="page-shell">
-      <header className="topbar" aria-label="Navigation principale">
-        <div className="brand-cluster">
-          <a className="brand-link" href="#accueil" aria-label="Retour à l’accueil PMC COBEQ">
-          <img src="/brand/nom.png" alt="COBEQ" className="brand-wordmark" />
-          <span>PMC en génie</span>
-          </a>
-          <button className="language-toggle" type="button" data-language-toggle aria-label="Traduire le site en anglais" aria-pressed="false">
-            <span className="language-choice language-choice-fr">FR</span>
-            <span className="language-choice language-choice-en">EN</span>
-          </button>
-        </div>
-        <nav className="nav-links" aria-label="Sections du site">
-          <a href="#projet">Projet</a>
-          <a href="/projets">Journal</a>
-          <a href="#objectifs">Objectifs</a>
-          <a href="#udes">UDS</a>
-          <a href="#demarche">Démarche</a>
-          <a href="#equipe">Équipe</a>
-          <a href="#contribuer">Contribuer</a>
-          <a href="#megageniale">Méga GÉNIALE</a>
-          <a className="nav-instagram instagram-icon-link" href="https://www.instagram.com/cobeq.ca/" target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-            <img src="/brand/instagram-couleur.png" alt="" />
-          </a>
-        </nav>
-        <details className="mobile-menu">
-          <summary aria-label="Ouvrir le menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </summary>
-          <nav className="mobile-nav" aria-label="Sections du site mobile">
-            <a href="#projet">Projet</a>
-            <a href="/projets">Journal</a>
-            <a href="#objectifs">Objectifs</a>
-            <a href="#udes">UDS</a>
-            <a href="#demarche">Démarche</a>
-            <a href="#equipe">Équipe</a>
-            <a href="#contribuer">Contribuer</a>
-            <a href="#megageniale">Méga GÉNIALE</a>
-            <a className="mobile-nav-instagram instagram-icon-link" href="https://www.instagram.com/cobeq.ca/" target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-              <img src="/brand/instagram-couleur.png" alt="" />
-            </a>
-          </nav>
-        </details>
-      </header>
+      <SiteHeader page="/" />
 
       <section className="hero-section" id="accueil">
         <div className="hero-symbol-panel" aria-hidden="true">
@@ -320,7 +272,7 @@ export default function Home() {
             <div>
               <dt>Besoin</dt>
               <dd>55 %</dd>
-              <span>des coûts liés à une récolte très dépendante de la main-d’œuvre</span>
+              <span>des coûts de production des fraises sont liés à la main-d’œuvre</span>
             </div>
             <div>
               <dt>Objectif rendement</dt>
@@ -642,24 +594,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <img src="/brand/logo.png" alt="COBEQ" className="footer-logo" />
-        <div>
-          <strong>Projet majeur de conception COBEQ</strong>
-          <p>Un module de cueillette robotisée de fraises, conçu par l’équipe COBEQ de la Promotion 69 de l’Université de Sherbrooke.</p>
-        </div>
-        <div className="footer-contact">
-          <span>{communicationContact.role}</span>
-          <a href={`mailto:${communicationContact.email}`}>{communicationContact.name} · {communicationContact.email}</a>
-        </div>
-        <div className="footer-links">
-          <a className="footer-instagram instagram-icon-link" href="https://www.instagram.com/cobeq.ca/" target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-            <img src="/brand/instagram-couleur.png" alt="" />
-          </a>
-          <a href="#accueil" aria-label="Retour en haut de page">Haut de page</a>
-        </div>
-      </footer>
-      <script src="/i18n.js" defer></script>
+      <SiteFooter onHome />
     </main>
   );
 }

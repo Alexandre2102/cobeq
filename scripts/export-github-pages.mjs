@@ -9,6 +9,7 @@ const serverEntry = join(root, "dist", "server", "index.js");
 const pages = [
   { requestPath: "/", outputPath: "index.html", assetPrefix: "./" },
   { requestPath: "/projets", outputPath: "projets/index.html", assetPrefix: "../" },
+  { requestPath: "/a-propos", outputPath: "a-propos/index.html", assetPrefix: "../" },
 ];
 
 function shouldKeepStaticScript(script) {

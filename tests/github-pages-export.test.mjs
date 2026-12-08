@@ -37,7 +37,7 @@ test("exports a static bilingual GitHub Pages build", async () => {
   assert.match(i18n, /Robotic strawberry harvesting module/);
   assert.match(i18n, /Support COBEQ/);
   assert.match(i18n, /Projects and milestones/);
-  assert.match(i18n, /Posts coming soon/);
+  assert.match(i18n, /Two grants for the COBEQ project/);
   assert.match(i18n, /Become a sponsor/);
   assert.match(i18n, /Communications lead/);
   assert.match(html, /https:\/\/www\.instagram\.com\/cobeq\.ca\//);
@@ -61,7 +61,12 @@ test("exports a static bilingual GitHub Pages build", async () => {
   assert.match(projectsHtml, /gtag\('config', 'G-P8S4WPERL5'\)/);
   assert.match(projectsHtml, /Projets et accomplissements/);
   assert.match(projectsHtml, /Journal du projet/);
-  assert.match(projectsHtml, /Publications à venir\./);
+  assert.doesNotMatch(projectsHtml, /Publications à venir/);
+  assert.match(projectsHtml, /Deux bourses pour le projet COBEQ/);
+  assert.match(projectsHtml, /Bourse CEWIL<\/span><span>4\s000\s\$/);
+  assert.match(projectsHtml, /Bourse GénieD Desjardins<\/span><span>1\s000\s\$/);
+  assert.match(projectsHtml, /src="\.\.\/journal\/bourse-cewil\.png"/);
+  assert.match(projectsHtml, /src="\.\.\/journal\/bourse-genied-desjardins\.png"/);
   assert.doesNotMatch(projectsHtml, /Visite terrain/);
   assert.doesNotMatch(projectsHtml, /Financement/);
   assert.doesNotMatch(projectsHtml, /Bourses, dons et commandites confirmés/);
@@ -90,4 +95,33 @@ test("exports a static bilingual GitHub Pages build", async () => {
   assert.match(llms, /Page projets et accomplissements: https:\/\/cobeq\.ca\/projets\//);
   assert.match(llms, /tana2102@usherbrooke\.ca/);
   assert.match(llms, /https:\/\/cobeq\.ca\/sitemap\.xml/);
+});
+
+test("exports the About page and links to it from the site navigation", async () => {
+  const readExport = (path) => readFile(new URL(`../docs/${path}`, import.meta.url), "utf8");
+  const [home, journal, about, sitemap] = await Promise.all([
+    readExport("index.html"),
+    readExport("projets/index.html"),
+    readExport("a-propos/index.html"),
+    readExport("sitemap.xml"),
+  ]);
+
+  assert.equal((home.match(/href="\.\/a-propos\/">À propos<\/a>/g) ?? []).length, 2);
+  assert.equal((journal.match(/href="\.\.\/a-propos\/">À propos<\/a>/g) ?? []).length, 2);
+  assert.match(about, /<title>À propos \| COBEQ<\/title>/);
+  assert.match(about, /<link rel="canonical" href="https:\/\/cobeq\.ca\/a-propos\/"/);
+  assert.match(about, /href="\.\.\/a-propos\/" aria-current="page">À propos<\/a>/);
+  assert.match(about, /<h1 id="about-title">À propos de l’entreprise que nous <em>voulons bâtir<\/em><\/h1>/);
+  assert.match(about, /<ul class="about-keywords" role="list"><li>Liberté<\/li><li>Ingéniosité<\/li><li>Utilité<\/li><\/ul>/);
+  assert.doesNotMatch(about, /est ta manière de t/);
+  assert.doesNotMatch(about, /about-culture-title/);
+  assert.match(about, /Un mot du fondateur/);
+  assert.match(about, /Et on commence par la récolte des fraises\u202f!/);
+  assert.doesNotMatch(about, /Notre signature/);
+  assert.match(about, /<p lang="fr">Automatiser ce que nous devons faire/);
+  assert.match(about, /<p lang="en">Automate what we have to do/);
+  assert.match(about, /src="\.\.\/culture\/grappe-de-fraises\.png"/);
+  assert.match(about, /src="\.\.\/culture\/fleur-de-fraisier\.png"/);
+  assert.match(about, /src="\.\.\/i18n\.js" defer/);
+  assert.match(sitemap, /<loc>https:\/\/cobeq\.ca\/a-propos\/<\/loc>/);
 });

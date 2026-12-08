@@ -78,14 +78,15 @@ test("server-renders the bilingual COBEQ site", async () => {
 });
 
 test("keeps translation and support guide details available", async () => {
-  const [page, css, i18n] = await Promise.all([
+  const [page, chrome, css, i18n] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/site-chrome.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../public/i18n.js", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /data-language-toggle/);
-  assert.match(page, /i18n\.js/);
+  assert.match(chrome, /data-language-toggle/);
+  assert.match(chrome, /i18n\.js/);
   assert.match(css, /\.language-toggle/);
   assert.match(css, /html\[data-lang="en"\] \.support-card::before/);
   assert.match(i18n, /Robotic strawberry harvesting module/);
@@ -126,7 +127,7 @@ test("keeps translation and support guide details available", async () => {
   assert.doesNotMatch(css, /(?:rang-hors-sol-detail|tunnel-hors-sol|tunnel-rendement|fraise-proche-pedoncule)\.(?:jpg|png)/);
   assert.match(css, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(css, /font-size:\s*0\.56rem/);
-  assert.match(css, /@media \(min-width: 921px\) and \(max-width: 1180px\)/);
+  assert.match(css, /@media \(min-width: 921px\) and \(max-width: 1280px\)/);
   assert.match(css, /flex-wrap:\s*nowrap/);
   assert.match(css, /flex:\s*0 0 34px/);
   assert.match(css, /\.objective-card p\s*\{[^}]*text-align:\s*left/s);
@@ -135,9 +136,10 @@ test("keeps translation and support guide details available", async () => {
   assert.match(css, /hyphens:\s*none/);
   assert.doesNotMatch(css, /overflow-x:\s*auto/);
   assert.doesNotMatch(css, /text-overflow:\s*ellipsis/);
-  assert.match(css, /\.projects-hero/);
-  assert.match(css, /@media \(max-width: 1180px\)\s*\{[^}]*\.projects-hero-inner\s*\{[^}]*grid-template-columns:\s*1fr/s);
-  assert.match(css, /\.projects-hero-wordmark\s*\{[^}]*transform:\s*translateX\(-7\.7%\)/s);
+  const journalCss = await readFile(new URL("../app/journal.css", import.meta.url), "utf8");
+  assert.match(css, /@import "\.\/journal\.css"/);
+  assert.match(journalCss, /\.projects-hero\s*\{/);
+  assert.match(journalCss, /\.journal-grant-gallery\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
 });
 
 test("server-renders the projects and accomplishments page", async () => {
@@ -152,7 +154,8 @@ test("server-renders the projects and accomplishments page", async () => {
   assert.match(html, /gtag\('config', 'G-P8S4WPERL5'\)/);
   assert.match(html, /Projets et accomplissements/);
   assert.match(html, /Journal du projet/);
-  assert.match(html, /Publications . venir\./);
+  assert.doesNotMatch(html, /Publications à venir/);
+  assert.match(html, /Deux bourses pour le projet COBEQ/);
   assert.doesNotMatch(html, /Pourquoi cette page/);
   assert.doesNotMatch(html, /Documenter l.avancement sans m.langer la pr.sentation principale/);
   assert.doesNotMatch(html, /Les prochaines annonces auront un endroit clair/);

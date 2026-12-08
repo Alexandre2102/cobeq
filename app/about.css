@@ -1,0 +1,426 @@
+.about-page {
+  --forest: #102e22;
+  --leaf: #d7f0a9;
+  --rule: #bdcabc;
+  --section-space: clamp(64px, 7.5vw, 112px);
+  background: #fffdf7;
+  color: var(--forest);
+}
+
+.about-container {
+  width: var(--editorial-width);
+  margin-inline: auto;
+}
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b261f;
+  color: #fffdf7;
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -36px;
+  background:
+    linear-gradient(100deg, #0b241d 5%, rgb(10 37 29 / 90%) 37%, rgb(11 43 29 / 28%) 79%),
+    url("/culture/terrain-detail-pedoncule.jpeg") center 25% / cover;
+  filter: blur(24px);
+}
+
+.about-hero-content {
+  display: grid;
+  grid-template-columns: 56fr 44fr;
+  align-items: center;
+  padding-block: clamp(52px, 5vw, 80px);
+}
+
+.about-hero h1 {
+  max-width: 15ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(3.2rem, 6.1vw, 5.85rem);
+  font-weight: 560;
+  line-height: 1.045;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.about-hero em,
+.about-manifesto-opening,
+.about-signature p {
+  font-family: var(--editorial-accent);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.about-hero em {
+  color: var(--leaf);
+  font-size: 0.92em;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.about-keywords {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 30px);
+  margin: clamp(32px, 3vw, 46px) 0 0;
+  padding: 0;
+  list-style: none;
+  color: #a8e7b6;
+  font-size: clamp(1.125rem, 1.8vw, 1.65rem);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.about-keywords li + li {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.about-keywords li + li::before {
+  content: "";
+  width: clamp(16px, 2vw, 32px);
+  height: 1px;
+  background: #a6ca91;
+}
+
+.about-hero-image {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.about-hero-image img {
+  width: min(96%, 540px);
+  height: auto;
+  transform: rotate(-6deg);
+  filter: drop-shadow(8px 24px 26px rgb(3 20 13 / 35%));
+}
+
+.about-foundations,
+.about-values-layout,
+.about-text-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: start;
+  column-gap: clamp(48px, 7vw, 112px);
+  padding-block: var(--section-space);
+}
+
+.about-foundations section:first-child {
+  grid-row: span 3;
+}
+
+.about-values thead th {
+  font-size: 0.8rem;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.about-foundations section:first-child h2 {
+  margin-bottom: 24px;
+  color: var(--green-dark);
+  font-family: var(--editorial-accent);
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.about-foundations section:first-child p {
+  max-width: 17ch;
+  font-size: clamp(2.3rem, 3.7vw, 3.65rem);
+  font-weight: 525;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.about-foundations section:nth-child(n+3) {
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+  margin-top: 26px;
+}
+
+.about-foundations h2 {
+  margin: 0 0 9px;
+  font-size: clamp(1.5rem, 2.05vw, 1.92rem);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.about-foundations section:not(:first-child) p,
+.about-values td,
+.about-letter {
+  color: #3b4c43;
+  font-size: clamp(1.025rem, 1.27vw, 1.14rem);
+  line-height: 1.64;
+  text-wrap: pretty;
+}
+
+.about-values {
+  position: relative;
+  background: #edf2e5;
+}
+
+.about-values-photo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  mask-image: linear-gradient(to right, #000 57%, transparent);
+}
+
+.about-values-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.about-values-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(10 36 26 / 78%), rgb(10 36 26 / 65%) 23%, transparent 58%);
+  content: "";
+}
+
+.about-values-layout {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.about-values h2,
+.about-manifesto h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 4.5vw, 4.25rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.about-values h2 {
+  max-width: 10ch;
+  color: #fffdf7;
+}
+
+.about-values table {
+  width: 100%;
+  text-align: left;
+}
+
+.about-values tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-values thead th {
+  padding-bottom: 17px;
+}
+
+.about-values tbody :is(th, td) {
+  padding-block: clamp(16px, 1.5vw, 22px);
+  vertical-align: baseline;
+}
+
+.about-values tbody th {
+  width: 31%;
+  padding-right: 20px;
+  font-size: clamp(1.05rem, 1.45vw, 1.26rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.about-values td {
+  line-height: 1.48;
+}
+
+.about-manifesto {
+  background: #0e2b21;
+  color: #fffdf7;
+}
+
+.about-manifesto-aside {
+  position: sticky;
+  top: 125px;
+}
+
+.about-manifesto-flower {
+  width: min(83%, 355px);
+  height: auto;
+  margin: 38px 0 0 -6%;
+  transform: rotate(12deg);
+}
+
+.about-letter {
+  color: #e2ebe1;
+  line-height: 1.73;
+}
+
+.about-letter p + p {
+  margin-top: 1.15em;
+}
+
+.about-manifesto-opening {
+  color: var(--leaf);
+  font-size: clamp(2.1rem, 3.45vw, 3.4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+.about-letter .about-manifesto-closing {
+  max-width: 23ch;
+  margin-top: clamp(30px, 4.2vw, 60px);
+  color: var(--leaf);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 670;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.about-signature {
+  background: #e0efc6;
+  padding-block: var(--section-space);
+  text-align: center;
+}
+
+.about-signature p {
+  max-width: 32ch;
+  margin-inline: auto;
+  font-size: clamp(2.12rem, 4.45vw, 4.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+html:not(:lang(en)) .about-signature p[lang="en"],
+html:lang(en) .about-signature p[lang="fr"] {
+  display: none;
+}
+
+@media (max-width: 940px) {
+  .about-values {
+    --values-photo-height: clamp(220px, 49vw, 350px);
+  }
+
+  .about-values-photo {
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--values-photo-height);
+    mask-image: linear-gradient(to bottom, #000 52%, transparent);
+  }
+
+  .about-values-photo img {
+    object-position: 58% 47%;
+  }
+
+  .about-values-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  .about-values h2 {
+    min-height: var(--values-photo-height);
+    padding-top: clamp(36px, 7vw, 72px);
+    max-width: none;
+  }
+
+  .about-manifesto-aside {
+    top: 94px;
+  }
+}
+
+@media (max-width: 760px) {
+  .about-page {
+    --section-space: 52px;
+  }
+
+  .about-hero-content,
+  .about-foundations,
+  .about-text-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-hero-content {
+    padding-block: 48px 24px;
+    gap: 18px;
+  }
+
+  .about-hero::before {
+    background-image:
+      linear-gradient(165deg, #0b241d 7%, rgb(10 37 29 / 85%) 45%, rgb(11 43 29 / 25%)),
+      url("/culture/terrain-detail-pedoncule.jpeg");
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2.25rem, 10.7vw, 4rem);
+  }
+
+  .about-keywords {
+    margin-top: 25px;
+    gap: clamp(9px, 3vw, 18px);
+    font-size: clamp(1.05rem, 4.5vw, 1.45rem);
+  }
+
+  .about-hero-image img {
+    width: min(78%, 325px);
+  }
+
+  .about-foundations section:first-child {
+    grid-row: auto;
+    margin-bottom: 36px;
+  }
+
+  .about-foundations section:first-child p {
+    max-width: 22ch;
+    font-size: clamp(2rem, 7.5vw, 2.9rem);
+  }
+
+  .about-manifesto-aside {
+    position: static;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .about-manifesto h2 {
+    font-size: clamp(2.15rem, 8vw, 3rem);
+  }
+
+  .about-manifesto-flower {
+    width: 30%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-values thead th {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+
+  .about-values tbody th {
+    padding-right: 12px;
+    font-size: 0.93rem;
+  }
+
+  .about-values td {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+}
