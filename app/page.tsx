@@ -1,4 +1,4 @@
-import { communicationContact, SiteFooter, SiteHeader } from "./site-chrome";
+import { communicationContact, FacebookLink, SiteFooter, SiteHeader } from "./site-chrome";
 
 const communicationHref = (subject: string) =>
   `mailto:${communicationContact.email}?subject=${encodeURIComponent(subject)}`;
@@ -480,9 +480,12 @@ export default function Home() {
                 <span>Communication par courriel seulement</span>
                 <a href={`mailto:${communicationContact.email}`}>{communicationContact.email}</a>
               </div>
-              <a className="social-link instagram-icon-link" href="https://www.instagram.com/cobeq.ca/" target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
-                <img src="/brand/instagram-couleur.png" alt="" />
-              </a>
+              <div className="support-social-links">
+                <a className="social-link instagram-icon-link" href="https://www.instagram.com/cobeq.ca/" target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
+                  <img src="/brand/instagram-couleur.png" alt="" />
+                </a>
+                <FacebookLink />
+              </div>
             </div>
             <div className="support-note">
               Les contributions peuvent être financières ou en nature. Lorsqu’une entente officielle est nécessaire, l’équipe s’arrime au cadre PMC de la Faculté de génie et aux démarches de partenariat de l’Université de Sherbrooke.

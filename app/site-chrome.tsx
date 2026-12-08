@@ -17,7 +17,16 @@ const navigation = [
 ] as const;
 
 const instagramUrl = "https://www.instagram.com/cobeq.ca/";
+const facebookUrl = "https://www.facebook.com/profile.php?id=61596987197142";
 type SitePage = "/" | "/projets" | "/a-propos/";
+
+export function FacebookLink() {
+  return (
+    <a className="facebook-icon-link" href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook COBEQ">
+      <img src="/brand/facebook.png" alt="" />
+    </a>
+  );
+}
 
 export function SiteHeader({ page }: { page: SitePage }) {
   const onHome = page === "/";
@@ -83,6 +92,7 @@ export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
           <a className="footer-instagram instagram-icon-link" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram COBEQ">
             <img src="/brand/instagram-couleur.png" alt="" />
           </a>
+          <FacebookLink />
           <a href={onHome ? "#accueil" : "/#accueil"} aria-label={onHome ? "Retour en haut de page" : "Retour à l’accueil"}>
             {onHome ? "Haut de page" : "Accueil"}
           </a>
